@@ -104,7 +104,8 @@ runs:
       working-directory: ${{ steps.inputs.outputs.working_directory }}
       run: |
         reqs_file=$(git rev-parse --show-toplevel)/.git/ansible-lint-requirements.txt
-        echo "reqs_file=$reqs_file" >> "$GITHUB_OUTPUT"
+        safe_reqs_file=$(printf '%s' "$reqs_file" | tr -d '\n\r')
+        echo "reqs_file=$safe_reqs_file" >> "$GITHUB_OUTPUT"
         wget --output-document="$reqs_file" "https://raw.githubusercontent.com/ansible/ansible-lint/${GH_ACTION_REF}/.config/requirements-lock.txt"
 
     - name: Set up uv
@@ -135,20 +136,20 @@ runs:
     - name: Install role and collection dependencies from requirements file
       if: inputs.requirements_file != ''
       shell: bash
-      env:
-        INPUT_REQUIREMENTS_FILE: ${{ inputs.requirements_file }}
       working-directory: ${{ steps.inputs.outputs.working_directory }}
-      run: ansible-galaxy install -r "$INPUT_REQUIREMENTS_FILE"
+      env:
+        REQUIREMENTS_FILE: ${{ inputs.requirements_file }}
+      run: ansible-galaxy install -r "$REQUIREMENTS_FILE"
 
     - name: Run ansible-lint
       shell: bash
+      working-directory: ${{ steps.inputs.outputs.working_directory }}
       env:
         INPUT_ARGS: ${{ inputs.args }}
-        INPUT_EXPECTED_RETURN_CODE: ${{ inputs.expected_return_code }}
-      working-directory: ${{ steps.inputs.outputs.working_directory }}
+        EXPECTED_RETURN_CODE: ${{ inputs.expected_return_code }}
       run: |
         exit_code=0
-        expected_exit_code="$INPUT_EXPECTED_RETURN_CODE"
+        expected_exit_code="$EXPECTED_RETURN_CODE"
         args=()
         if [ -n "$INPUT_ARGS" ]; then
           printf '%s' "$INPUT_ARGS" | xargs -r true >/dev/null   # fails on an unmatched quote

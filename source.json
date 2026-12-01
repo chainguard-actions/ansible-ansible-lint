@@ -4,9 +4,8 @@
   "version": "v26.11.0",
   "commit_sha": "b74fb6f73d234bf92672372cb1c10768e4018d16",
   "url": "https://github.com/ansible/ansible-lint",
-  "policy_sha": "d636be7e43ef829af6e853da6b3c7566db9f72fe",
+  "policy_sha": "374911c4be584df24e6da57af2d990570ef0f859",
   "test_policy_sha": "843adf9e4b8f85d0c08b27b9d0b09dd094b54702",
   "test_agent_version": "2",
-  "harden_agent_version": "2",
-  "dependency_fingerprint": "sha256:37196df0a3339109937da29882ef4a9d8e0738cbeed059eed200312970e9dfc6"
+  "harden_agent_version": "2"
 }
