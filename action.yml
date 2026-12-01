@@ -146,8 +146,8 @@ runs:
       shell: bash
       working-directory: ${{ steps.inputs.outputs.working_directory }}
       env:
-        INPUT_EXPECTED_RETURN_CODE: ${{ inputs.expected_return_code }}
         INPUT_ARGS: ${{ inputs.args }}
+        INPUT_EXPECTED_RETURN_CODE: ${{ inputs.expected_return_code }}
       run: |
         exit_code=0
         expected_exit_code="$INPUT_EXPECTED_RETURN_CODE"
