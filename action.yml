@@ -109,6 +109,9 @@ runs:
     - name: Set up uv
       if: inputs.setup_python == 'true'
       uses: chainguard-actions/astral-sh-setup-uv@74ba10a529c33ee3e7351dfc4da4a46a3bb55954 # v10.0.1
+      with:
+        enable-cache: true
+        python-version: ${{ inputs.python_version }}
 
     - name: Install ansible-lint
       shell: bash
@@ -147,7 +150,7 @@ runs:
         expected_exit_code="$INPUT_EXPECTED_RETURN_CODE"
         args=()
         if [ -n "$INPUT_ARGS" ]; then
-          printf '%s' "$INPUT_ARGS" | xargs -r true >/dev/null
+          printf '%s' "$INPUT_ARGS" | xargs -r true >/dev/null   # fails on an unmatched quote
           while IFS= read -r -d '' t; do args+=("$t"); done \
             < <(printf '%s' "$INPUT_ARGS" | xargs -r sh -c 'printf "%s\0" "$@"' sh)
         fi
